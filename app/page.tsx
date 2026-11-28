@@ -2,6 +2,7 @@ import { StatusPanel } from "@/components/StatusPanel";
 import { ModuleGrid } from "@/components/ModuleGrid";
 import { Header } from "@/components/Header";
 import { RegistryView } from "@/components/RegistryView";
+import { MotorList } from "@/components/MotorList";
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
             Quantum Nexus Command Center
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            Production orchestration · Institutional grade · Mobile-ready
+            Production orchestration · Institutional grade · Mobile-ready · Zero-mock
           </p>
         </div>
 
@@ -21,7 +22,14 @@ export default function Home() {
 
         <section className="mt-10">
           <h2 className="mb-4 text-lg font-semibold text-slate-200">
-            Integrated Modules
+            High-Value Motors (extracted & coordinated)
+          </h2>
+          <MotorList />
+        </section>
+
+        <section className="mt-10">
+          <h2 className="mb-4 text-lg font-semibold text-slate-200">
+            Linked Repositories
           </h2>
           <ModuleGrid />
         </section>
