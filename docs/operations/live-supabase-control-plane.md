@@ -25,7 +25,7 @@ For a local Termux run, set these values in the local environment or in an ignor
 
 ## Authentication bootstrap
 
-The new project currently has no Auth users and no workspace memberships. The first user created in Supabase Auth is assigned the `owner` role by the database bootstrap trigger; subsequent users are assigned `viewer` by that trigger. Create the intended owner account in Supabase Dashboard → Authentication → Users, then sign in through the Command Center.
+The new project currently has no Auth users and no workspace memberships. The first user created in Supabase Auth is assigned the `owner` role by the database bootstrap trigger; subsequent users are assigned `viewer` by that trigger. Create the intended owner account directly from the Command Center's **İlk hesabı oluştur** control, or through Supabase Dashboard → Authentication → Users. If email confirmation is enabled, confirm the address before signing in.
 
 Dashboard: https://supabase.com/dashboard/project/ocausuhwxvwbwcpbbzds/auth/users
 
@@ -47,6 +47,7 @@ Do not mark those seven agents online before a real provider request succeeds. T
 ## Live API contract
 
 - `GET /api/health`: live Edge Function health and agent registry
+- `POST /api/auth/signup`: Supabase email/password account creation; first user receives owner membership via the database bootstrap trigger
 - `POST /api/auth/login`: Supabase password authentication
 - `GET /api/auth/session`: validate or refresh the HttpOnly session
 - `POST /api/auth/logout`: revoke and clear the session
