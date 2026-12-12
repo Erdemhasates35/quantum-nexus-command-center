@@ -1,0 +1,54 @@
+name: bootstrap-reproducible-lockfile
+
+on:
+  push:
+    branches:
+      - ci/quality-gates-2026-12-01-postcss-fix
+    paths:
+      - .github/workflows/bootstrap-lockfile.yml
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recover the verified lockfile artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s package-lock.json ]; then
+            echo "Committed lockfile already exists; no changes required."
+            exit 0
+          fi
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15511606184/zip" \
+            -o "$RUNNER_TEMP/command-center-package-lock.zip"
+          echo "c3d4ea87a612b67ac9deaead2cd9e5bb16be969f5bee471ba38704d12d308ab1  $RUNNER_TEMP/command-center-package-lock.zip" | sha256sum --check
+          unzip -p "$RUNNER_TEMP/command-center-package-lock.zip" package-lock.json > package-lock.json
+          node -e "const l=require('./package-lock.json'); if(l.lockfileVersion!==3) process.exit(1); if(l.packages?.['']?.name!=='quantum-nexus-command-center') process.exit(2); console.log('package-lock validated:', l.packages[''].name, l.packages[''].version)"
+          npm ci --ignore-scripts --no-audit --no-fund
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: commit verified npm lockfile"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" \
+            -d "{\"ref\":\"$GITHUB_REF_NAME\"}"

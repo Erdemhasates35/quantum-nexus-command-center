@@ -1,0 +1,43 @@
+name: command-center-ci
+on:
+  push:
+    branches:
+      - main
+      - feature/live-supabase-mesh-control-plane-2026-12-12
+      - ci/quality-gates-2026-12-01-postcss-fix
+  pull_request:
+    branches:
+      - main
+      - feature/live-supabase-mesh-control-plane-2026-12-12
+      - ci/quality-gates-2026-12-01-postcss-fix
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: command-center-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Require committed lockfile
+        run: test -s package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Next production build
+        run: npm run build

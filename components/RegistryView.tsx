@@ -12,27 +12,30 @@ const registryEntries = [
 
 export function RegistryView() {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-800">
-      <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
-        <thead className="bg-slate-900/80">
-          <tr>
-            <th className="px-4 py-3 font-medium text-slate-300">Component</th>
-            <th className="px-4 py-3 font-medium text-slate-300">Families</th>
-            <th className="px-4 py-3 font-medium text-slate-300">Priority</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-800/80 bg-slate-950/40">
-          {registryEntries.map((e) => (
-            <tr key={e.name + e.families} className="hover:bg-slate-900/40">
-              <td className="px-4 py-2.5 font-mono text-xs text-sky-300">
-                {e.name}
-              </td>
-              <td className="px-4 py-2.5 text-xs text-slate-400">{e.families}</td>
-              <td className="px-4 py-2.5 text-xs text-slate-500">{e.priority}</td>
+    <div>
+      <p className="mb-3 text-xs text-slate-500">
+        Static architecture compatibility catalogue. Entries are not a live inventory of installed model weights or active inference runtimes.
+      </p>
+      <div className="overflow-hidden rounded-xl border border-slate-800">
+        <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
+          <thead className="bg-slate-900/80">
+            <tr>
+              <th className="px-4 py-3 font-medium text-slate-300">Component</th>
+              <th className="px-4 py-3 font-medium text-slate-300">Families</th>
+              <th className="px-4 py-3 font-medium text-slate-300">Priority</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-slate-800/80 bg-slate-950/40">
+            {registryEntries.map((entry) => (
+              <tr key={entry.name + entry.families} className="hover:bg-slate-900/40">
+                <td className="px-4 py-2.5 font-mono text-xs text-sky-300">{entry.name}</td>
+                <td className="px-4 py-2.5 text-xs text-slate-400">{entry.families}</td>
+                <td className="px-4 py-2.5 text-xs text-slate-500">{entry.priority}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
