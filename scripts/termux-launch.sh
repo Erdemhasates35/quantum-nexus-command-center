@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 REPO_URL="https://github.com/Erdemhasates35/quantum-nexus-command-center.git"
 APP_DIR="$HOME/quantum-nexus-command-center"
+APP_BRANCH="${QN_BRANCH:-feature/live-supabase-mesh-control-plane-2026-12-12}"
 
 fail() {
   printf 'ERROR: %s\n' "$1" >&2
@@ -17,7 +18,7 @@ command -v node >/dev/null 2>&1 || fail "Node.js is missing. Install without roo
 command -v npm >/dev/null 2>&1 || fail "npm is missing. Reinstall the Termux nodejs-lts package."
 
 if [ ! -e "$APP_DIR" ]; then
-  git clone --branch main --single-branch "$REPO_URL" "$APP_DIR" ||
+  git clone --branch "$APP_BRANCH" --single-branch "$REPO_URL" "$APP_DIR" ||
     fail "Clone failed. Existing files were not changed."
 else
   [ -d "$APP_DIR/.git" ] || fail "$APP_DIR exists but is not a Git repository; refusing to overwrite it."
@@ -25,9 +26,9 @@ else
   [ "$CURRENT_REMOTE" = "$REPO_URL" ] || fail "Existing repository remote does not match the expected origin; refusing to change it."
 
   CURRENT_BRANCH="$(git -C "$APP_DIR" branch --show-current)"
-  if [ "$CURRENT_BRANCH" = "main" ] && [ -z "$(git -C "$APP_DIR" status --porcelain)" ]; then
-    git -C "$APP_DIR" fetch origin main
-    git -C "$APP_DIR" pull --ff-only origin main
+  if [ "$CURRENT_BRANCH" = "$APP_BRANCH" ] && [ -z "$(git -C "$APP_DIR" status --porcelain)" ]; then
+    git -C "$APP_DIR" fetch origin "$APP_BRANCH"
+    git -C "$APP_DIR" pull --ff-only origin "$APP_BRANCH"
   else
     printf 'Preserving existing checkout: branch=%s; working tree changes are not overwritten.\n' "$CURRENT_BRANCH"
   fi
