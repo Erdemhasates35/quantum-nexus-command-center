@@ -11,7 +11,8 @@ export async function GET() {
     ]);
     const healthBody = health.data;
     const registryBody = registry.data;
-    const agents = Array.isArray(registryBody.agents) ? registryBody.agents : [];
+    type AgentStatus = { enabled?: boolean; execution_available?: boolean };
+    const agents: AgentStatus[] = Array.isArray(registryBody.agents) ? registryBody.agents as AgentStatus[] : [];
     const healthy =
       health.response.ok &&
       registry.response.ok &&
@@ -26,8 +27,8 @@ export async function GET() {
       service: "quantum-nexus-command-center",
       database: healthBody.database ?? "unavailable",
       agent_registry: healthBody.agent_registry ?? "unavailable",
-      enabled_agent_count: healthBody.enabled_agent_count ?? agents.filter((a: any) => a.enabled).length,
-      executable_agent_count: agents.filter((a: any) => a.execution_available === true).length,
+      enabled_agent_count: healthBody.enabled_agent_count ?? agents.filter((agent) => agent.enabled === true).length,
+      executable_agent_count: agents.filter((agent) => agent.execution_available === true).length,
       agents,
       source: "live_supabase_edge_function",
     }, { status: healthy ? 200 : 503 });
