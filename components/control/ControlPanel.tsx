@@ -253,7 +253,7 @@ export function ControlPanel() {
             <button disabled={busy} onClick={() => runAction("refresh_health", "Runtime health")} className="rounded-lg bg-sky-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">Sağlık denetimi</button>
             <button disabled={busy} onClick={() => runAction("evidence_audit", "Evidence audit")} className="rounded-lg bg-violet-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">Kanıt / veri denetimi</button>
             <button disabled={busy} onClick={() => runAction("run_pipeline", "Mesh supervisor")} className="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">Mesh orkestrasyonu</button>
-            <button disabled={busy} onClick={() => runAction("sync_reconcile", "Sync reconciliation")} className="rounded-lg bg-slate-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">Sync uzlaştırma</button>
+            <button disabled={busy} onClick={() => runAction("sync_reconcile", "Sync reconciliation")} className="rounded-lg bg-slate-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">Sync metadata denetimi</button>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
