@@ -1,7 +1,9 @@
 name: command-center-ci
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/live-supabase-mesh-control-plane-2026-12-12
   pull_request:
     branches: [main]
   workflow_dispatch:
