@@ -4,6 +4,10 @@ import { supabaseAuthUrl, supabasePublishableKey } from "@/lib/mesh-api";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  const origin = req.headers.get("origin");
+  if (origin && new URL(origin).origin !== req.nextUrl.origin) {
+    return NextResponse.json({ ok: false, error: "origin_not_allowed" }, { status: 403 });
+  }
   let body: { email?: string; password?: string };
   try {
     body = await req.json();
