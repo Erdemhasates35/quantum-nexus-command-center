@@ -34,7 +34,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Dependency audit
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - name: ESLint
         run: npm run lint
       - name: TypeScript
