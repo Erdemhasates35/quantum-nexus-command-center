@@ -70,21 +70,35 @@ export class SequentialModifierPipeline {
   }
 }
 
-/** Production stage stubs — replace bodies with real logic */
+/** Unconfigured stages fail closed; they never report simulated success. */
 export class AbliterationStage extends BaseModifier {
   name = "Abliteration";
-  prepare(_ctx: ModifierContext) {}
-  apply(_ctx: ModifierContext, _layerIndex: number): ModifierResult {
-    return { name: this.name, applied: true };
+  prepare(_ctx: ModifierContext) {
+    void _ctx;
+    throw new Error("Abliteration runtime is not configured; execution was not started.");
   }
-  reset(_ctx: ModifierContext) {}
+  apply(_ctx: ModifierContext, _layerIndex: number): ModifierResult {
+    void _ctx;
+    void _layerIndex;
+    return { name: this.name, applied: false, metadata: { state: "unavailable", reason: "runtime_not_configured" } };
+  }
+  reset(_ctx: ModifierContext) {
+    void _ctx;
+  }
 }
 
 export class ARAStage extends BaseModifier {
   name = "ARA";
-  prepare(_ctx: ModifierContext) {}
-  apply(_ctx: ModifierContext, _layerIndex: number): ModifierResult {
-    return { name: this.name, applied: true };
+  prepare(_ctx: ModifierContext) {
+    void _ctx;
+    throw new Error("ARA runtime is not configured; execution was not started.");
   }
-  reset(_ctx: ModifierContext) {}
+  apply(_ctx: ModifierContext, _layerIndex: number): ModifierResult {
+    void _ctx;
+    void _layerIndex;
+    return { name: this.name, applied: false, metadata: { state: "unavailable", reason: "runtime_not_configured" } };
+  }
+  reset(_ctx: ModifierContext) {
+    void _ctx;
+  }
 }

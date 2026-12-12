@@ -1,46 +1,44 @@
 import { NextResponse } from "next/server";
+import { meshRequest } from "@/lib/mesh-api";
 
 export const dynamic = "force-dynamic";
 
-type CheckState = "connected" | "linked" | "unavailable";
-
-interface HealthBody {
-  status: "connected" | "degraded" | "unavailable";
-  timestamp: string;
-  service: string;
-  message: string;
-  checks: Record<string, CheckState>;
-  modules: { id: string; role: string; status: CheckState }[];
-}
-
 export async function GET() {
-  const checks: Record<string, CheckState> = {
-    commandCenter: "connected",
-    componentRegistry: "connected",
-    modifierPipeline: "connected",
-    honeycombOmegaX: "linked",
-    honeycombExecutionCore: "linked",
-    legalAiPlatform: "linked",
-    quantumNexusUnified: "linked",
-  };
+  try {
+    const [health, registry] = await Promise.all([
+      meshRequest("health"),
+      meshRequest("agents"),
+    ]);
+    const healthBody = health.data;
+    const registryBody = registry.data;
+    type AgentStatus = { enabled?: boolean; execution_available?: boolean };
+    const agents: AgentStatus[] = Array.isArray(registryBody.agents) ? registryBody.agents as AgentStatus[] : [];
+    const healthy =
+      health.response.ok &&
+      registry.response.ok &&
+      healthBody.ok === true &&
+      registryBody.ok === true &&
+      healthBody.database === "healthy" &&
+      healthBody.agent_registry === "healthy";
 
-  const modules = [
-    { id: "honeycomb-omega-x", role: "Control plane · market · guard · telemetry", status: "linked" as CheckState },
-    { id: "honeycomb-execution-core", role: "Order engine · risk state machine · alpha core", status: "linked" as CheckState },
-    { id: "legal-ai-platform", role: "Fail-closed deontic + citation GNN · TR + AİHM", status: "linked" as CheckState },
-    { id: "quantum-nexus-unified-core", role: "Swarm + edge orchestration", status: "linked" as CheckState },
-    { id: "component-registry", role: "Deterministic multi-family module discovery", status: "connected" as CheckState },
-    { id: "modifier-pipeline", role: "Sequential Abliteration · ARA stages", status: "connected" as CheckState },
-  ];
-
-  const body: HealthBody = {
-    status: "connected",
-    timestamp: new Date().toISOString(),
-    service: "quantum-nexus-command-center",
-    message: "Command Center online. Linked motors reference real repositories. No fabricated metrics.",
-    checks,
-    modules,
-  };
-
-  return NextResponse.json(body, { status: 200 });
+    return NextResponse.json({
+      status: healthy ? "connected" : "degraded",
+      timestamp: new Date().toISOString(),
+      service: "quantum-nexus-command-center",
+      database: healthBody.database ?? "unavailable",
+      agent_registry: healthBody.agent_registry ?? "unavailable",
+      enabled_agent_count: healthBody.enabled_agent_count ?? agents.filter((agent) => agent.enabled === true).length,
+      executable_agent_count: agents.filter((agent) => agent.execution_available === true).length,
+      agents,
+      source: "live_supabase_edge_function",
+    }, { status: healthy ? 200 : 503 });
+  } catch {
+    return NextResponse.json({
+      status: "unavailable",
+      timestamp: new Date().toISOString(),
+      service: "quantum-nexus-command-center",
+      source: "live_supabase_edge_function",
+      error: "supabase_control_plane_unreachable_or_unconfigured",
+    }, { status: 503 });
+  }
 }
