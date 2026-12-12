@@ -50,6 +50,12 @@ printf '%s\n' "Required local environment variables:"
 printf '%s\n' "  SUPABASE_URL=https://ocausuhwxvwbwcpbbzds.supabase.co"
 printf '%s\n' "  SUPABASE_PUBLISHABLE_KEY=<Supabase publishable key>"
 printf '%s\n' "Set them in your shell or an ignored .env.local file. Never commit .env.local."
+if [ -z "${SUPABASE_URL:-}" ] && { [ ! -f "$APP_DIR/.env.local" ] || ! grep -q '^SUPABASE_URL=' "$APP_DIR/.env.local"; }; then
+  fail "SUPABASE_URL is missing from the shell and .env.local."
+fi
+if [ -z "${SUPABASE_PUBLISHABLE_KEY:-}" ] && { [ ! -f "$APP_DIR/.env.local" ] || ! grep -q '^SUPABASE_PUBLISHABLE_KEY=' "$APP_DIR/.env.local"; }; then
+  fail "SUPABASE_PUBLISHABLE_KEY is missing from the shell and .env.local."
+fi
 printf '\n%s\n' "Starting Next.js in the foreground. Press Ctrl+C to stop."
 cd "$APP_DIR"
 exec npm run dev -- --hostname 127.0.0.1
