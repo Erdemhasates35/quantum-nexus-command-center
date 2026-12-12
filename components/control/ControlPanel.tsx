@@ -40,6 +40,8 @@ export function ControlPanel() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authMessage, setAuthMessage] = useState("");
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -103,6 +105,37 @@ export function ControlPanel() {
       await loadOverview();
     } catch {
       setAuthError("Kimlik doğrulama servisine ulaşılamadı.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function register(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setAuthError("");
+    setAuthMessage("");
+    try {
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        setAuthError("Hesap oluşturulamadı. E-posta adresini ve Supabase Auth ayarlarını kontrol edin.");
+        return;
+      }
+      setPassword("");
+      if (data.authenticated && data.user) {
+        setUser(data.user);
+        await loadOverview();
+      } else {
+        setAuthMode("login");
+      }
+      setAuthMessage(data.message ?? "Hesap oluşturuldu. E-posta doğrulamasından sonra giriş yapın.");
+    } catch {
+      setAuthError("Kayıt servisine ulaşılamadı.");
     } finally {
       setBusy(false);
     }
@@ -182,23 +215,24 @@ export function ControlPanel() {
         <div className="mt-5 rounded-lg border border-slate-800 bg-slate-950/50 p-4">
           <h3 className="text-sm font-semibold text-slate-200">Operatör girişi</h3>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            İlk kullanıcı Supabase Auth bölümünde oluşturulur. Veritabanı ilk üyeyi otomatik owner rolüne atar.
+            İlk kaydı oluşturan hesap veritabanı tarafından otomatik owner rolü alır. Sonraki hesaplar viewer olarak eklenir.
           </p>
-          <a className="mt-2 inline-block text-xs text-sky-400 underline" href="https://supabase.com/dashboard/project/ocausuhwxvwbwcpbbzds/auth/users" target="_blank" rel="noreferrer">
-            Supabase kullanıcı yönetimini aç
-          </a>
-          <form className="mt-4 grid gap-3 sm:max-w-md" onSubmit={login}>
+          <form className="mt-4 grid gap-3 sm:max-w-md" onSubmit={authMode === "signup" ? register : login}>
             <label className="grid gap-1 text-xs text-slate-400">
               E-posta
               <input className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-sky-500" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
             </label>
             <label className="grid gap-1 text-xs text-slate-400">
               Parola
-              <input className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-sky-500" type="password" autoComplete="current-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} />
+              <input className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-sky-500" type="password" autoComplete={authMode === "signup" ? "new-password" : "current-password"} minLength={authMode === "signup" ? 12 : 8} required value={password} onChange={(event) => setPassword(event.target.value)} />
             </label>
             <button disabled={busy} className="rounded-lg bg-sky-700 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50" type="submit">
-              {busy ? "Bağlanıyor…" : "Giriş yap"}
+              {busy ? "İşleniyor…" : authMode === "signup" ? "İlk hesabı oluştur / kayıt ol" : "Giriş yap"}
             </button>
+            <button type="button" disabled={busy} onClick={() => { setAuthMode(authMode === "signup" ? "login" : "signup"); setAuthError(""); setAuthMessage(""); }} className="text-left text-xs text-sky-400 underline disabled:opacity-50">
+              {authMode === "signup" ? "Mevcut hesabımla giriş yap" : "İlk hesabı oluştur"}
+            </button>
+            {authMessage && <p role="status" className="text-xs text-emerald-400">{authMessage}</p>}
             {authError && <p role="alert" className="text-xs text-red-400">{authError}</p>}
           </form>
         </div>
