@@ -1,10 +1,14 @@
 import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { supabaseAuthUrl, supabasePublishableKey } from "@/lib/mesh-api";
 
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(req: NextRequest) {
+  const origin = req.headers.get("origin");
+  if (origin && new URL(origin).origin !== req.nextUrl.origin) {
+    return NextResponse.json({ ok: false, error: "origin_not_allowed" }, { status: 403 });
+  }
   const store = await cookies();
   const access = store.get("qn_access")?.value;
   if (access) {
