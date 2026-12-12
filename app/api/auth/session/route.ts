@@ -28,8 +28,9 @@ export async function GET() {
         cache: "no-store",
       });
       if (refreshResponse.ok) {
-        refreshed = await refreshResponse.json();
-        token = String(refreshed.access_token ?? "");
+        const refreshData: Record<string, unknown> = await refreshResponse.json();
+        refreshed = refreshData;
+        token = String(refreshData.access_token ?? "");
         userResponse = await fetch(supabaseAuthUrl("user"), {
           headers: { apikey: supabasePublishableKey(), Authorization: `Bearer ${token}` },
           cache: "no-store",
