@@ -54,7 +54,7 @@ Do not mark those seven agents online before a real provider request succeeds. T
 - `GET /api/control`: authenticated workspace overview
 - `POST /api/control`: authenticated runtime health, evidence audit, mesh supervisor, or sync reconciliation
 
-The control API rejects unsupported actions. It does not claim that exchange orders were sent. Trading execution remains outside this control plane.
+The sync reconciliation action currently performs a read-only audit of integration status and stored cursors; it does not pull or push third-party data. The control API rejects unsupported actions. It does not claim that exchange orders were sent. Trading execution remains outside this control plane.
 
 ## Current data baseline
 
