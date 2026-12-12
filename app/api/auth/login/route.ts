@@ -1,0 +1,47 @@
+import { NextRequest, NextResponse } from "next/server";
+import { supabaseAuthUrl, supabasePublishableKey } from "@/lib/mesh-api";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(req: NextRequest) {
+  let body: { email?: string; password?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+  const email = body.email?.trim().toLowerCase();
+  const password = body.password;
+  if (!email || !password || password.length < 8) {
+    return NextResponse.json({ ok: false, error: "valid_email_and_password_required" }, { status: 400 });
+  }
+
+  try {
+    const upstream = await fetch(supabaseAuthUrl("token?grant_type=password"), {
+      method: "POST",
+      headers: { apikey: supabasePublishableKey(), "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+      cache: "no-store",
+    });
+    const data = await upstream.json();
+    if (!upstream.ok || !data.access_token || !data.refresh_token || !data.user) {
+      return NextResponse.json({ ok: false, error: "invalid_credentials_or_unconfirmed_account" }, { status: 401 });
+    }
+
+    const response = NextResponse.json({
+      ok: true,
+      user: { id: data.user.id, email: data.user.email },
+      expires_in: data.expires_in ?? 3600,
+    });
+    const secure = process.env.NODE_ENV === "production";
+    response.cookies.set("qn_access", data.access_token, {
+      httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: Math.max(60, data.expires_in ?? 3600),
+    });
+    response.cookies.set("qn_refresh", data.refresh_token, {
+      httpOnly: true, secure, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30,
+    });
+    return response;
+  } catch {
+    return NextResponse.json({ ok: false, error: "authentication_service_unavailable" }, { status: 503 });
+  }
+}
