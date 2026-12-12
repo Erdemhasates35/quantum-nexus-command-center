@@ -1,9 +1,15 @@
 name: command-center-ci
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/live-supabase-mesh-control-plane-2026-12-12
+      - ci/quality-gates-2026-12-01-postcss-fix
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feature/live-supabase-mesh-control-plane-2026-12-12
+      - ci/quality-gates-2026-12-01-postcss-fix
   workflow_dispatch:
 
 permissions:
