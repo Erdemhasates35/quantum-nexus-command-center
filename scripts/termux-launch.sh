@@ -31,6 +31,7 @@ else
     git -C "$APP_DIR" pull --ff-only origin "$APP_BRANCH"
   else
     printf 'Preserving existing checkout: branch=%s; working tree changes are not overwritten.\n' "$CURRENT_BRANCH"
+    fail "Existing checkout is on another branch or has local changes. No pull, install, or start was performed."
   fi
 fi
 
