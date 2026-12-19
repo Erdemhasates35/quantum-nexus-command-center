@@ -1,5 +1,10 @@
 # Quantum Nexus Command Center
 
+[![CI](https://github.com/Erdemhasates35/quantum-nexus-command-center/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Erdemhasates35/quantum-nexus-command-center/actions/workflows/ci.yml)
+[![Sponsors](https://img.shields.io/badge/Sponsors-GitHub-pink)](https://github.com/sponsors/Erdemhasates35)
+
+**Production dashboard:** https://quantum-nexus-command-center.vercel.app/
+
 **Institutional-grade central orchestration layer**
 
 Production skeleton integrating:
@@ -14,9 +19,19 @@ Production skeleton integrating:
 ## Status
 
 - **Version**: 0.1.0
-- **Mode**: Production-ready foundation
+- **Mode**: Production-ready orchestration foundation
 - **UI**: Mobile-responsive Next.js 14
 - **Zero-mock**: Real repository links only
+- **Production**: Latest inspected Vercel deployment is READY
+- **Integration boundary**: Production UI is deployed; end-to-end synchronization with every linked runtime is not yet certified
+
+## Sponsorship & Support
+
+Support the development of an auditable, multi-system orchestration layer through [GitHub Sponsors](https://github.com/sponsors/Erdemhasates35).
+
+**TR:** Sponsorluk desteği; entegrasyon doğrulaması, akademik dokümantasyon, CI altyapısı ve üretim operasyonlarının sürdürülebilirliğini finanse eder.
+
+**EN:** Sponsorship supports integration verification, academic documentation, CI infrastructure, and sustainable production operations.
 
 ## Quick Start
 
