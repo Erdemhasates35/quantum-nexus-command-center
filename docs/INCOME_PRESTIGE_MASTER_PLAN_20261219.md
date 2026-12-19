@@ -9,7 +9,7 @@ Mode: Production only. Zero mock. Zero fabricated credentials.
 | Rank | System | Path | Verified status |
 |------|--------|------|-----------------|
 | 1 | legal-ai-platform | SaaS Free → Pro++ + GitHub Sponsors + TR/EU legal consulting | Owner bootstrap applied and verified in Supabase `qxfvpcjvoiantjrkorsa`; bilingual README, live demo alias and quality workflow published. `legal-ai-platform-mes8` latest production deployment READY. Primary `legal-ai-platform` project latest production deployment ERROR (`Resource provisioning failed`). |
-| 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; last inspected CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration remains pending and needs unique idempotency + RLS review. Execution Core requires an operator-managed Linux x64 VPS. |
+| 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; last inspected CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration source corrected with unique intent idempotency, duplicate preflight, owner-scoped read policies, and server-only Guard audit writes; still not applied. Execution Core requires an operator-managed Linux x64 VPS. |
 | 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; latest CI passed on commit `c70f8da2eb596d07d910c5078efc58079902949d`. End-to-end synchronization with every linked runtime is not yet certified. |
 
 ## Legal AI — owner and revenue actions
@@ -52,8 +52,9 @@ Do not activate LIVE orders until the supported Linux x64 runtime, risk limits, 
 Omega X migration:
 - Configured Supabase project: `tglfvmwhrpelbxfvofca` (INACTIVE).
 - Restore attempt was rejected because the organization has reached the free-plan limit of two active projects. No other project was paused and no data was deleted.
-- The committed migration creates a non-unique `guard_intents.intent_id` index, while the Guard API uses `upsert(..., { onConflict: "intent_id" })`; a unique constraint/index is required for that idempotency contract.
-- Current RLS policies permit any authenticated user to read shared telemetry/positions and insert guard-intent rows. Review access scope and server-only audit writes before applying.
+- Migration source corrected in commit `a86c3cdf`: unique `guard_intents.intent_id` index plus duplicate preflight for the Guard API's `upsert(..., { onConflict: "intent_id" })` contract.
+- Migration source now restricts telemetry/positions reads to the owner email and removes authenticated client grants/policies for `guard_intents`; server-only service-role audit writes remain after session authentication.
+- Documentation update: commit `c5830084`. Production database has not received these changes because the configured project remains INACTIVE.
 - The Omega X Guard endpoint currently fails closed and rejects intents until an independent Guard policy engine is connected. The dashboard does not implement live order execution.
 - Migration not applied; no LIVE order path activated.
 
