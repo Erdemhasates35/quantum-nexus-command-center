@@ -9,27 +9,29 @@ Mode: Production only. Zero mock. Zero fabricated credentials.
 | Rank | System | Path | Verified status |
 |------|--------|------|-----------------|
 | 1 | legal-ai-platform | SaaS Free → Pro++ + GitHub Sponsors + TR/EU legal consulting | Owner bootstrap applied and verified in Supabase `qxfvpcjvoiantjrkorsa`; bilingual README, live demo alias and quality workflow published. `legal-ai-platform-mes8` latest production deployment READY. Primary `legal-ai-platform` project latest production deployment ERROR (`Resource provisioning failed`). |
-| 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration remains pending and needs unique idempotency + RLS review. Execution Core requires an operator-managed Linux x64 VPS. |
-| 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; README and CI badge updated. End-to-end synchronization with every linked runtime is not yet certified. |
+| 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; last inspected CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration remains pending and needs unique idempotency + RLS review. Execution Core requires an operator-managed Linux x64 VPS. |
+| 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; latest CI passed. End-to-end synchronization with every linked runtime is not yet certified. |
 
 ## Legal AI — owner and revenue actions
 
-1. Supabase project linked to the Legal AI deployment: `qxfvpcjvoiantjrkorsa`.
+1. Supabase project verified for the admin bootstrap: `qxfvpcjvoiantjrkorsa`.
 2. [x] Corrected and applied `supabase/ops/PRODUCTION_ADMIN_BOOTSTRAP_20261219.sql` against the live schema. The nonexistent `private.admin_bootstrap_allowlist` reference and nonexistent `approval_logs.note` column were removed.
 3. [x] Verified the Auth user exists, email is confirmed, `profiles.role = 'admin'`, `profiles.is_approved = true`, and `private.admin_allowlist.enabled = true`.
 4. [x] Verified exactly one admin and one approved profile in the current database snapshot.
 5. [ ] Complete an interactive email/password sign-in through the production application and verify the resulting session and admin dashboard.
 6. [x] Added GitHub Sponsors metadata and sponsorship links to the Legal AI repository. [ ] Independently verify that GitHub Sponsors account enrollment/payout setup is active.
-7. [ ] Set Pro++ pricing and payment entitlement after validating the paid checkout and entitlement lifecycle. The USD 49–99/mo band remains a proposal, not an active price.
+7. [ ] Implement and verify Pro++ paid checkout, webhook reconciliation, and entitlement lifecycle. Repository code search found no Stripe checkout/webhook implementation. The USD 49–99/mo band remains a proposal, not an active price.
 
 No password is created by the platform. Password reset / change is performed only through Supabase Auth under the account owner's control.
 
-## Legal AI — Vercel deployment status
+## Legal AI — Vercel deployment and environment status
 
 - `legal-ai-platform-mes8`: latest inspected production deployment for README/CI commit `d8a945addb3520af7febbe9a19d708162831a96a` is READY; verified production alias: `https://legal-ai-platform-mes8.vercel.app/`.
 - `legal-ai-platform`: latest inspected production deployment is ERROR with `BUILD_FAILED / Resource provisioning failed`.
-- Added `.github/workflows/quality.yml`; the `legal-ai-quality` workflow completed successfully on commit `d8a945addb3520af7febbe9a19d708162831a96a` (install, ESLint, TypeScript, contract/verification tests).
-- README now includes the verified production demo, dynamic quality badge, Sponsors link, bilingual research positioning, and the actual email/password auth model.
+- The main Vercel project's production Supabase URL resolves to `qxfvpcjvoiantjrkorsa`.
+- The `mes8` project's production Supabase URL is marked as a sensitive variable and its project reference could not be verified. Its production environment inventory does not list `SUPABASE_SERVICE_ROLE_KEY` or `OPENROUTER_API_KEY`. Do not copy secrets from the main project until the destination Supabase project is confirmed.
+- Added `.github/workflows/quality.yml`; `legal-ai-quality` completed successfully on commit `d8a945addb3520af7febbe9a19d708162831a96a` (install, ESLint, TypeScript, contract/verification tests).
+- README now includes the verified production deployment URL, dynamic quality badge, Sponsors link, bilingual research positioning, and the actual email/password auth model.
 - Do not claim the primary project's latest deployment is green until a new production deployment reaches READY.
 
 ## Honeycomb — LIVE activation
@@ -38,10 +40,12 @@ Follow exactly:
 `honeycomb-execution-core/docs/PRODUCTION_LIVE_ACTIVATION_20261219.md`
 
 Required operator-owned secrets:
-- Fresh Binance Futures production API key with trading permission, after revoking the exposed key material
+- Fresh Binance Futures production API key with trading permission, after revoking exposed key material
 - `CONTROL_API_TOKEN` (≥ 32 bytes), generated on the execution host
 - Supabase telemetry URL + server-only service token when the correct production project is active
 - `NEXUS_EXECUTOR_ID`, strategy code, risk profile, and Guard policy
+
+The repository activation document specifies a maximum leverage of 5 and maximum position size of 500 USDT. The pasted inventory specifies 40–75 leverage and 5,000 USDT position size while listing only 19 USDT maximum capital. These configurations conflict; no LIVE risk configuration was written.
 
 Do not activate LIVE orders until the supported Linux x64 runtime, risk limits, signed Guard approvals, idempotency/replay protection, venue acknowledgement, and reconciled trade ledger are verified.
 
@@ -50,15 +54,17 @@ Omega X migration:
 - Restore attempt was rejected because the organization has reached the free-plan limit of two active projects. No other project was paused and no data was deleted.
 - The committed migration creates a non-unique `guard_intents.intent_id` index, while the Guard API uses `upsert(..., { onConflict: "intent_id" })`; a unique constraint/index is required for that idempotency contract.
 - Current RLS policies permit any authenticated user to read shared telemetry/positions and insert guard-intent rows. Review access scope and server-only audit writes before applying.
+- The Omega X Guard endpoint currently fails closed and rejects intents until an independent Guard policy engine is connected. The dashboard does not implement live order execution.
 - Migration not applied; no LIVE order path activated.
 
 ## Prestige and funding instruments
 
 - [x] Added or retained GitHub funding metadata and sponsorship links in Legal AI, Honeycomb Execution Core, Honeycomb Omega X, and Command Center repositories.
-- [x] Added quality badges and verified production/control-plane URLs to the applicable READMEs.
+- [x] Added quality badges and verified production/control-plane URLs to applicable READMEs.
 - [x] Added bilingual academic positioning to Legal AI documentation.
+- [x] Legal AI quality workflow passed; Honeycomb Execution Core quality gate passed; Command Center CI passed.
 - [ ] Verify GitHub Sponsors enrollment, payout configuration, and public tiers.
-- [ ] Activate Pro++ checkout, webhook reconciliation, and entitlement lifecycle.
+- [ ] Implement paid Pro++ checkout, webhook, and entitlement lifecycle.
 - [ ] Publish the deontic + citation-graph whitepaper with reproducible metrics and baselines.
 
 ## Forbidden actions
@@ -75,12 +81,13 @@ Omega X migration:
 - [x] Sole-admin profile and allowlist state verified (1 admin / 1 approved profile).
 - [ ] Interactive production email/password sign-in and dashboard session verified.
 - [x] Legal AI quality workflow passed on the latest README commit.
-- [x] Legal AI bilingual README, verified production demo URL, and CI badge published.
-- [x] Honeycomb Omega X CI passed; control-plane README and funding metadata published.
-- [x] Honeycomb Execution Core quality workflow passed on latest inspected main commit; README and funding metadata published.
-- [x] Command Center production deployment READY; README and CI badge published.
+- [x] Legal AI bilingual README, verified production deployment URL, and CI badge published.
+- [x] Honeycomb Omega X CI last inspected run passed; control-plane README and funding metadata published.
+- [x] Honeycomb Execution Core quality gate passed; README and funding metadata published.
+- [x] Command Center CI passed; production deployment READY; README and CI badge published.
 - [ ] GitHub Sponsors account enrollment/payout activation verified.
-- [ ] Pro++ paid checkout, webhook, and entitlement lifecycle verified.
+- [ ] Pro++ paid checkout, webhook, and entitlement lifecycle implemented and verified.
+- [ ] Resolve mes8 Supabase project identity and add only matching server-side environment secrets.
 - [ ] Restore Honeycomb Omega X Supabase project after resolving the active-project plan limit.
 - [ ] Apply reviewed Honeycomb migration and verify schema/API health.
 - [ ] Deploy Honeycomb Execution Core on supported Linux x64 host with rotated operator-managed secrets.
