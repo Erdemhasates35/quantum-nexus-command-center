@@ -10,7 +10,7 @@ Mode: Production only. Zero mock. Zero fabricated credentials.
 |------|--------|------|-----------------|
 | 1 | legal-ai-platform | SaaS Free → Pro++ + GitHub Sponsors + TR/EU legal consulting | Owner bootstrap applied and verified in Supabase `qxfvpcjvoiantjrkorsa`; bilingual README, live demo alias and quality workflow published. `legal-ai-platform-mes8` latest production deployment READY. Primary `legal-ai-platform` project latest production deployment ERROR (`Resource provisioning failed`). |
 | 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; last inspected CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration remains pending and needs unique idempotency + RLS review. Execution Core requires an operator-managed Linux x64 VPS. |
-| 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; latest CI passed. End-to-end synchronization with every linked runtime is not yet certified. |
+| 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; latest CI passed on commit `c70f8da2eb596d07d910c5078efc58079902949d`. End-to-end synchronization with every linked runtime is not yet certified. |
 
 ## Legal AI — owner and revenue actions
 
@@ -84,7 +84,7 @@ Omega X migration:
 - [x] Legal AI bilingual README, verified production deployment URL, and CI badge published.
 - [x] Honeycomb Omega X CI last inspected run passed; control-plane README and funding metadata published.
 - [x] Honeycomb Execution Core quality gate passed; README and funding metadata published.
-- [x] Command Center CI passed; production deployment READY; README and CI badge published.
+- [x] Command Center CI passed on `c70f8da2eb596d07d910c5078efc58079902949d`; production deployment READY; README and CI badge published.
 - [ ] GitHub Sponsors account enrollment/payout activation verified.
 - [ ] Pro++ paid checkout, webhook, and entitlement lifecycle implemented and verified.
 - [ ] Resolve mes8 Supabase project identity and add only matching server-side environment secrets.
