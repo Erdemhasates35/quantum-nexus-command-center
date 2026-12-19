@@ -28,8 +28,11 @@ No password is created by the platform. Password reset / change is performed onl
 
 - `legal-ai-platform-mes8`: latest inspected production deployment for README/CI commit `d8a945addb3520af7febbe9a19d708162831a96a` is READY; verified production alias: `https://legal-ai-platform-mes8.vercel.app/`.
 - `legal-ai-platform`: latest inspected production deployment is ERROR with `BUILD_FAILED / Resource provisioning failed`.
-- The main Vercel project's production Supabase URL resolves to `qxfvpcjvoiantjrkorsa`.
-- The `mes8` project's production Supabase URL is marked as a sensitive variable and its project reference could not be verified. Its production environment inventory does not list `SUPABASE_SERVICE_ROLE_KEY` or `OPENROUTER_API_KEY`. Do not copy secrets from the main project until the destination Supabase project is confirmed.
+- Set `ADMIN_BOOTSTRAP_EMAIL=sema.erdem35@gmail.com` in Production and Preview on both Legal AI Vercel projects.
+- Set `legal-ai-platform-mes8` Production/Preview `NEXT_PUBLIC_SUPABASE_URL` to the verified Legal AI project `qxfvpcjvoiantjrkorsa`; populated its publishable and legacy anon keys from that project's Supabase API key inventory.
+- A production redeploy of `legal-ai-platform-mes8` was started after the environment update. Verify its final READY state before considering the new environment active.
+- `legal-ai-platform-mes8` still has no `SUPABASE_SERVICE_ROLE_KEY` or `OPENROUTER_API_KEY` in its production environment inventory. The main project's service-role value is stored as a sensitive Vercel secret and was not retrievable for a safe cross-project copy. Do not paste it into chat or a repository.
+- `OPENAI_API_KEY` exists in the mes8 production inventory, but its value was not inspected; because provider keys were exposed in chat, revoke/rotate them before further use.
 - Added `.github/workflows/quality.yml`; `legal-ai-quality` completed successfully on commit `d8a945addb3520af7febbe9a19d708162831a96a` (install, ESLint, TypeScript, contract/verification tests).
 - README now includes the verified production deployment URL, dynamic quality badge, Sponsors link, bilingual research positioning, and the actual email/password auth model.
 - Do not claim the primary project's latest deployment is green until a new production deployment reaches READY.
@@ -88,7 +91,8 @@ Omega X migration:
 - [x] Command Center CI passed on `c70f8da2eb596d07d910c5078efc58079902949d`; production deployment READY; README and CI badge published.
 - [ ] GitHub Sponsors account enrollment/payout activation verified.
 - [ ] Pro++ paid checkout, webhook, and entitlement lifecycle implemented and verified.
-- [ ] Resolve mes8 Supabase project identity and add only matching server-side environment secrets.
+- [x] Set mes8 Supabase URL, publishable/anon keys, and owner email to the verified Legal AI project.
+- [ ] Add the matching server-only Supabase service-role key and a freshly rotated OpenRouter key to mes8 Production; rotate exposed OpenAI keys.
 - [ ] Restore Honeycomb Omega X Supabase project after resolving the active-project plan limit.
 - [ ] Apply reviewed Honeycomb migration and verify schema/API health.
 - [ ] Deploy Honeycomb Execution Core on supported Linux x64 host with rotated operator-managed secrets.
