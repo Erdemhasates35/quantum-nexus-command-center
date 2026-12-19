@@ -8,7 +8,7 @@ Mode: Production only. Zero mock. Zero fabricated credentials.
 
 | Rank | System | Path | Verified status |
 |------|--------|------|-----------------|
-| 1 | legal-ai-platform | SaaS Free → Pro++ + GitHub Sponsors + TR/EU legal consulting | Owner bootstrap applied and verified in Supabase `qxfvpcjvoiantjrkorsa`; bilingual README, live demo alias and quality workflow published. `legal-ai-platform-mes8` latest production deployment READY. Primary `legal-ai-platform` project latest production deployment ERROR (`Resource provisioning failed`). |
+| 1 | legal-ai-platform | SaaS Free → Pro++ + GitHub Sponsors + TR/EU legal consulting | Owner bootstrap applied and verified in Supabase `qxfvpcjvoiantjrkorsa`; bilingual README, live demo alias and quality workflow published. `legal-ai-platform-mes8` latest production deployment READY on commit `588244a055c5cc642acc394a525f6f93b085029c`. Primary `legal-ai-platform` project latest production deployment ERROR (`Resource provisioning failed`). |
 | 2 | honeycomb-execution-core + honeycomb-omega-x | Guarded LIVE order path + control-plane SaaS | Omega X control-plane deployment READY; last inspected CI passed. Configured Supabase project `tglfvmwhrpelbxfvofca` is INACTIVE. Restore was blocked by the organization's free-plan limit of two active projects. Migration source corrected with unique intent idempotency, duplicate preflight, owner-scoped read policies, and server-only Guard audit writes; still not applied. Execution Core requires an operator-managed Linux x64 VPS. |
 | 3 | quantum-nexus-command-center / unified-core | Orchestration + component registry | Command Center production deployment READY; latest CI passed on commit `c70f8da2eb596d07d910c5078efc58079902949d`. End-to-end synchronization with every linked runtime is not yet certified. |
 
@@ -33,7 +33,7 @@ No password is created by the platform. Password reset / change is performed onl
 - A production redeploy of `legal-ai-platform-mes8` was started after the environment update. Verify its final READY state before considering the new environment active.
 - `legal-ai-platform-mes8` still has no `SUPABASE_SERVICE_ROLE_KEY` or `OPENROUTER_API_KEY` in its production environment inventory. The main project's service-role value is stored as a sensitive Vercel secret and was not retrievable for a safe cross-project copy. Do not paste it into chat or a repository.
 - `OPENAI_API_KEY` exists in the mes8 production inventory, but its value was not inspected; because provider keys were exposed in chat, revoke/rotate them before further use.
-- Added `.github/workflows/quality.yml`; `legal-ai-quality` completed successfully on commit `d8a945addb3520af7febbe9a19d708162831a96a` (install, ESLint, TypeScript, contract/verification tests).
+- Added `.github/workflows/quality.yml`; `legal-ai-quality` completed successfully on commit `588244a055c5cc642acc394a525f6f93b085029c` (install, ESLint, TypeScript, contract/verification tests).
 - README now includes the verified production deployment URL, dynamic quality badge, Sponsors link, bilingual research positioning, and the actual email/password auth model.
 - Do not claim the primary project's latest deployment is green until a new production deployment reaches READY.
 
@@ -65,11 +65,12 @@ Omega X migration:
 
 - [x] Added or retained GitHub funding metadata and sponsorship links in Legal AI, Honeycomb Execution Core, Honeycomb Omega X, and Command Center repositories.
 - [x] Added quality badges and verified production/control-plane URLs to applicable READMEs.
-- [x] Added bilingual academic positioning to Legal AI documentation.
+- [x] Added bilingual academic positioning and the deontic/citation-graph GNN research protocol to Legal AI documentation. The protocol is a research specification; no trained GNN is claimed.
 - [x] Legal AI quality workflow passed; Honeycomb Execution Core quality gate passed; Command Center CI passed.
 - [ ] Verify GitHub Sponsors enrollment, payout configuration, and public tiers.
 - [ ] Implement paid Pro++ checkout, webhook, and entitlement lifecycle.
-- [ ] Publish the deontic + citation-graph whitepaper with reproducible metrics and baselines.
+- [x] Publish the deontic + citation-graph GNN research protocol.
+- [ ] Publish a results paper only after collecting reproducible benchmark metrics and baselines.
 
 ## Forbidden actions
 
@@ -84,8 +85,8 @@ Omega X migration:
 - [x] Legal AI production admin bootstrap SQL committed and applied.
 - [x] Sole-admin profile and allowlist state verified (1 admin / 1 approved profile).
 - [ ] Interactive production email/password sign-in and dashboard session verified.
-- [x] Legal AI quality workflow passed on the latest README commit.
-- [x] Legal AI bilingual README, verified production deployment URL, and CI badge published.
+- [x] Legal AI quality workflow passed on the latest README/research-protocol commit `588244a055c5cc642acc394a525f6f93b085029c`.
+- [x] Legal AI bilingual README, verified production deployment URL, CI badge, and GNN research-protocol link published.
 - [x] Honeycomb Omega X CI last inspected run passed; control-plane README and funding metadata published.
 - [x] Honeycomb Execution Core quality gate passed; README and funding metadata published.
 - [x] Command Center CI passed on `c70f8da2eb596d07d910c5078efc58079902949d`; production deployment READY; README and CI badge published.
